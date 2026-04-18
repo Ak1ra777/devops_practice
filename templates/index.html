@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Ops Playground{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Staging Overview</p>
+        <h1>Local deployment sandbox for DevOps drills.</h1>
+        <p class="lead">
+            This prototype gives you a dashboard, probe endpoints, and JSON feeds so you can practice
+            reverse proxies, health checks, process managers, containers, and deployment automation.
+        </p>
+        <div class="hero-actions">
+            <a class="button button-primary" href="/api/status">Inspect JSON status</a>
+            <a class="button button-secondary" href="/healthz">Probe health endpoint</a>
+        </div>
+    </div>
+    <aside class="hero-panel">
+        <p class="panel-label">Runtime</p>
+        <dl class="stats-grid">
+            <div>
+                <dt>Healthy services</dt>
+                <dd>{{ healthy_services }}/{{ total_services }}</dd>
+            </div>
+            <div>
+                <dt>Uptime</dt>
+                <dd>{{ uptime_seconds }}s</dd>
+            </div>
+            <div>
+                <dt>Environment</dt>
+                <dd>staging</dd>
+            </div>
+            <div>
+                <dt>Snapshot</dt>
+                <dd>{{ timestamp }}</dd>
+            </div>
+        </dl>
+    </aside>
+</section>
+
+<section class="content-grid">
+    <section class="card">
+        <div class="section-heading">
+            <h2>Service Health</h2>
+            <span class="badge badge-ok">Live</span>
+        </div>
+        <div class="service-list">
+            {% for service in services %}
+            <article class="service-card">
+                <div class="service-card-top">
+                    <div>
+                        <h3>{{ service.name }}</h3>
+                        <p>{{ service.notes }}</p>
+                    </div>
+                    <span class="status-pill status-{{ service.status | lower | replace(' ', '-') }}">{{ service.status }}</span>
+                </div>
+                <dl class="service-meta">
+                    <div>
+                        <dt>Version</dt>
+                        <dd>{{ service.version }}</dd>
+                    </div>
+                    <div>
+                        <dt>Uptime</dt>
+                        <dd>{{ service.uptime }}</dd>
+                    </div>
+                    <div>
+                        <dt>Latency</dt>
+                        <dd>{{ service.latency }}</dd>
+                    </div>
+                </dl>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-heading">
+            <h2>Deployment Pipeline</h2>
+            <span class="badge">CI/CD</span>
+        </div>
+        <div class="pipeline-grid">
+            {% for stage in pipeline_stages %}
+            <article class="pipeline-step">
+                <p class="pipeline-name">{{ stage.name }}</p>
+                <p class="pipeline-state">{{ stage.state }}</p>
+                <p class="pipeline-detail">{{ stage.detail }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-heading">
+            <h2>Recent Releases</h2>
+            <span class="badge">History</span>
+        </div>
+        <div class="timeline">
+            {% for deployment in deployments %}
+            <article class="timeline-item">
+                <div>
+                    <p class="timeline-version">{{ deployment.version }}</p>
+                    <p class="timeline-meta">{{ deployment.environment }} · {{ deployment.owner }}</p>
+                </div>
+                <div class="timeline-side">
+                    <span class="status-pill status-{{ deployment.status | lower | replace(' ', '-') }}">{{ deployment.status }}</span>
+                    <p>{{ deployment.time }}</p>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-heading">
+            <h2>Practice Targets</h2>
+            <span class="badge">Runbook</span>
+        </div>
+        <ol class="runbook-list">
+            {% for item in runbook %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ol>
+    </section>
+</section>
+{% endblock %}
