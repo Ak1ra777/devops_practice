@@ -97,7 +97,6 @@ app = FastAPI(
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
-
 @app.get("/")
 async def homepage(request: Request):
     healthy_services = sum(service["status"] == "Healthy" for service in SERVICES)
