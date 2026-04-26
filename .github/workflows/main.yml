@@ -47,6 +47,14 @@ jobs:
       - name: Checkout repository #this downloads GitHub repo code into the GitHub actions virtual machine
         uses: actions/checkout@v4
 
+      - name: install uv #this install uv in GitHub actions machine
+        uses: astral-sh/setup-uv@v5
+
+      - name: setup python #this install/activates python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Install Vercel CLI #installs the Vercel cli
         run: npm install --global vercel@latest
 
