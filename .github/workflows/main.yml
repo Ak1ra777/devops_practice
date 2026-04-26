@@ -2,12 +2,7 @@ name: CI/CD Pipeline
 
 on:
   push:
-    branches:
-      - main
-      - assignment-cicd
   pull_request:
-    branches:
-      - main
 
 
 jobs:
