@@ -17,7 +17,7 @@ jobs:
 
     steps:
       - name: Checkout repository #this downloads GitHub repo code into the GitHub actions virtual machine
-        uses: actions/checout@v4
+        uses: actions/checkout@v4
 
       - name: install uv #this install uv in GitHub actions machine
         uses: astral-sh/setup-uv@v5
@@ -45,7 +45,7 @@ jobs:
 
     steps:
       - name: Checkout repository #this downloads GitHub repo code into the GitHub actions virtual machine
-        uses: actions/checout@v4
+        uses: actions/checkout@v4
 
       - name: Install Vercel CLI #installs the Vercel cli
         run: npm install --global vercel@latest
